@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stories Over Coffee | Contemporary Café in Bangalore</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cream: #FBF8F3;
+            --coffee-dark: #2D1810;
+            --coffee-medium: #5C4033;
+            --accent-gold: #D4A574;
+            --sage: #B8A99A;
+            --soft-white: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Jost', sans-serif;
+            background: var(--cream);
+            color: var(--coffee-dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--coffee-dark) 0%, var(--coffee-medium) 100%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(212, 165, 116, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 30%, rgba(184, 169, 154, 0.1) 0%, transparent 50%);
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.1); }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            max-width: 900px;
+            padding: 0 20px;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 700;
+            color: var(--soft-white);
+            margin-bottom: 1.5rem;
+            letter-spacing: -2px;
+            animation: fadeInUp 1.2s ease 0.2s backwards;
+        }
+
+        .hero-tagline {
+            font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+            color: var(--accent-gold);
+            font-weight: 300;
+            margin-bottom: 3rem;
+            animation: fadeInUp 1.2s ease 0.4s backwards;
+            letter-spacing: 2px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 12px 24px;
+            border-radius: 50px;
+            color: var(--soft-white);
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: fadeInUp 1.2s ease 0.6s backwards;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #4ade80;
+            border-radius: 50%;
+            animation: pulse 2s ease infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1.2s ease 0.8s backwards;
+        }
+
+        .btn {
+            padding: 16px 40px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: var(--accent-gold);
+            color: var(--coffee-dark);
+        }
+
+        .btn-primary:hover {
+            background: #E5B584;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(212, 165, 116, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--soft-white);
+            border: 2px solid var(--soft-white);
+        }
+
+        .btn-secondary:hover {
+            background: var(--soft-white);
+            color: var(--coffee-dark);
+            transform: translateY(-2px);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 50px;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 20px;
+            animation: fadeInUp 1.2s ease 1s backwards;
+        }
+
+        .scroll-indicator::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 10px;
+            background: var(--soft-white);
+            border-radius: 2px;
+            animation: scrollDown 2s ease infinite;
+        }
+
+        @keyframes scrollDown {
+            0% { opacity: 1; transform: translate(-50%, 0); }
+            100% { opacity: 0; transform: translate(-50%, 20px); }
+        }
+
+        section {
+            padding: 100px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-label {
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            color: var(--coffee-dark);
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .about-card {
+            background: var(--soft-white);
+            padding: 40px;
+            border-radius: 16px;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(45, 24, 16, 0.05);
+        }
+
+        .about-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(45, 24, 16, 0.1);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--coffee-dark);
+        }
+
+        .card-text {
+            color: var(--coffee-medium);
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+
+        .menu-section {
+            background: var(--coffee-dark);
+            color: var(--soft-white);
+            position: relative;
+        }
+
+        .menu-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 80% 20%, rgba(212, 165, 116, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 20% 80%, rgba(184, 169, 154, 0.05) 0%, transparent 50%);
+        }
+
+        .menu-section .section-title,
+        .menu-section .section-label {
+            color: var(--soft-white);
+        }
+
+        .menu-section .section-label {
+            color: var(--accent-gold);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .menu-category {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 35px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .menu-category:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--accent-gold);
+        }
+
+        .menu-category h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: var(--accent-gold);
+        }
+
+        .menu-category p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.7;
+        }
+
+        .hours-section {
+            background: var(--soft-white);
+        }
+
+        .hours-content {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--cream);
+            padding: 60px;
+            border-radius: 20px;
+            border: 2px solid var(--accent-gold);
+        }
+
+        .hours-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .hours-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(45, 24, 16, 0.1);
+            font-size: 1.1rem;
+        }
+
+        .hours-row:last-child {
+            border-bottom: none;
+        }
+
+        .day {
+            font-weight: 500;
+            color: var(--coffee-dark);
+        }
+
+        .time {
+            color: var(--coffee-medium);
+            font-weight: 300;
+        }
+
+        .contact-section {
+            background: linear-gradient(135deg, var(--coffee-dark) 0%, var(--coffee-medium) 100%);
+            color: var(--soft-white);
+            text-align: center;
+        }
+
+        .contact-section .section-title,
+        .contact-section .section-label {
+            color: var(--soft-white);
+        }
+
+        .contact-section .section-label {
+            color: var(--accent-gold);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-item {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-4px);
+        }
+
+        .contact-item h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--accent-gold);
+        }
+
+        .contact-item a {
+            color: var(--soft-white);
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+        }
+
+        .contact-item a:hover {
+            color: var(--accent-gold);
+        }
+
+        footer {
+            background: var(--coffee-dark);
+            color: rgba(255, 255, 255, 0.6);
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--accent-gold);
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            section {
+                padding: 60px 20px;
+            }
+
+            .hours-content {
+                padding: 40px 30px;
+            }
+
+            .hours-row {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+
+        .atmosphere-badge {
+            display: inline-block;
+            background: rgba(212, 165, 116, 0.15);
+            color: var(--coffee-dark);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin: 10px 5px;
+            border: 1px solid rgba(212, 165, 116, 0.3);
+        }
+
+        .feature-highlight {
+            background: linear-gradient(135deg, var(--cream) 0%, var(--soft-white) 100%);
+            padding: 80px 20px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: var(--accent-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: var(--soft-white);
+            transition: all 0.4s ease;
+        }
+
+        .feature-item:hover .feature-icon {
+            transform: rotate(10deg) scale(1.1);
+        }
+
+        .feature-item h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--coffee-dark);
+        }
+
+        .feature-item p {
+            color: var(--coffee-medium);
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="status-dot"></span>
+                <span>Open Now</span>
+            </div>
+            <h1>Stories Over Coffee</h1>
+            <p class="hero-tagline">Where Conversations Meet Comfort</p>
+            <div class="cta-buttons">
+                <a href="tel:18004120368" class="btn btn-primary">Call to Reserve</a>
+                <a href="#menu" class="btn btn-secondary">Explore Menu</a>
+            </div>
+        </div>
+        <div class="scroll-indicator"></div>
+    </section>
+
+    <section id="about">
+        <div class="section-header">
+            <div class="section-label">Welcome</div>
+            <h2 class="section-title">A Contemporary Café<br>in the Heart of Bangalore</h2>
+        </div>
+
+        <div class="about-grid">
+            <div class="about-card">
+                <span class="card-icon">☕</span>
+                <h3 class="card-title">Specialty Coffee</h3>
+                <p class="card-text">From expertly brewed coffees to cold brews and handcrafted beverages, each cup tells a story. Our fitness blends and protein smoothies cater to health-conscious guests.</p>
+            </div>
+
+            <div class="about-card">
+                <span class="card-icon">🍽️</span>
+                <h3 class="card-title">Global Café Cuisine</h3>
+                <p class="card-text">Savor all-day breakfast, gourmet pastas, risottos, pizzas, and fresh salads. From English breakfasts to shakshuka, Italian pastas, miso salmon, and keto-friendly options.</p>
+            </div>
+
+            <div class="about-card">
+                <span class="card-icon">✨</span>
+                <h3 class="card-title">Inviting Ambience</h3>
+                <p class="card-text">A warm, contemporary space designed for conversations, creativity, and comfort. Perfect for catching up with friends, working remotely, or enjoying quiet moments.</p>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 60px;">
+            <span class="atmosphere-badge">Casual Atmosphere</span>
+            <span class="atmosphere-badge">Remote Work Friendly</span>
+            <span class="atmosphere-badge">HSR Layout, Bangalore</span>
+        </div>
+    </section>
+
+    <section class="feature-highlight">
+        <div class="feature-grid">
+            <div class="feature-item">
+                <div class="feature-icon">🥗</div>
+                <h4>Fresh & Healthy</h4>
+                <p>Fitness café items and protein-packed options for the health-conscious</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🌍</div>
+                <h4>Global Flavors</h4>
+                <p>A culinary journey from English breakfasts to Italian classics</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🥐</div>
+                <h4>Bakery Fresh</h4>
+                <p>Indulgent bakery selections made with care daily</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🥙</div>
+                <h4>Keto-Friendly</h4>
+                <p>Thoughtful options for every dietary preference</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="menu-section">
+        <div class="section-header">
+            <div class="section-label">Our Offerings</div>
+            <h2 class="section-title">Explore Our Menu</h2>
+        </div>
+
+        <div class="menu-grid">
+            <div class="menu-category">
+                <h3>Beverages</h3>
+                <p>Expertly brewed coffees, cold brews, handcrafted beverages, fitness blends, and protein smoothies</p>
+            </div>
+
+            <div class="menu-category">
+                <h3>All-Day Breakfast</h3>
+                <p>English breakfasts, shakshuka, and morning favorites served throughout the day</p>
+            </div>
+
+            <div class="menu-category">
+                <h3>Pastas & Risottos</h3>
+                <p>Gourmet Italian pastas and creamy risottos made to perfection</p>
+            </div>
+
+            <div class="menu-category">
+                <h3>Pizzas</h3>
+                <p>Artisan pizzas with creative toppings and authentic flavors</p>
+            </div>
+
+            <div class="menu-category">
+                <h3>Mains</h3>
+                <p>Burgers, wraps, bowls, and signature dishes like miso salmon</p>
+            </div>
+
+            <div class="menu-category">
+                <h3>Fresh Salads</h3>
+                <p>Vibrant, healthy salads with seasonal ingredients</p>
+            </div>
+
+            <div class="menu-category">
+                <h3>Bakery</h3>
+                <p>Indulgent pastries, cakes, and freshly baked treats</p>
+            </div>
+
+            <div class="menu-category">
+                <h3>Keto Options</h3>
+                <p>Delicious low-carb choices that never compromise on taste</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="hours" class="hours-section">
+        <div class="section-header">
+            <div class="section-label">Visit Us</div>
+            <h2 class="section-title">Opening Hours</h2>
+        </div>
+
+        <div class="hours-content">
+            <div class="hours-grid">
+                <div class="hours-row">
+                    <span class="day">Monday</span>
+                    <span class="time">8:00 AM – 12:30 AM</span>
+                </div>
+                <div class="hours-row">
+                    <span class="day">Tuesday</span>
+                    <span class="time">8:00 AM – 12:30 AM</span>
+                </div>
+                <div class="hours-row">
+                    <span class="day">Wednesday</span>
+                    <span class="time">8:00 AM – 12:30 AM</span>
+                </div>
+                <div class="hours-row">
+                    <span class="day">Thursday</span>
+                    <span class="time">8:00 AM – 12:30 AM</span>
+                </div>
+                <div class="hours-row">
+                    <span class="day">Friday</span>
+                    <span class="time">8:00 AM – 12:30 AM</span>
+                </div>
+                <div class="hours-row">
+                    <span class="day">Saturday</span>
+                    <span class="time">8:00 AM – 1:00 AM</span>
+                </div>
+                <div class="hours-row">
+                    <span class="day">Sunday</span>
+                    <span class="time">8:00 AM – 1:00 AM</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="section-header">
+            <div class="section-label">Get in Touch</div>
+            <h2 class="section-title">Visit or Call Us</h2>
+        </div>
+
+        <div class="contact-info">
+            <div class="contact-item">
+                <h3>📍 Location</h3>
+                <p>HSR Layout<br>Bangalore, India</p>
+            </div>
+
+            <div class="contact-item">
+                <h3>📞 Phone</h3>
+                <a href="tel:18004120368">1800 4120 3684</a>
+            </div>
+
+            <div class="contact-item">
+                <h3>🕐 Currently</h3>
+                <p style="color: #4ade80; font-weight: 500; font-size: 1.2rem;">Open Now</p>
+            </div>
+        </div>
+
+        <div style="margin-top: 50px;">
+            <a href="tel:18004120368" class="btn btn-primary" style="font-size: 1.1rem;">Call to Reserve Your Table</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Stories Over Coffee. All rights reserved.</p>
+        <p style="margin-top: 10px;">A contemporary café in Bangalore where conversations meet comfort.</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.about-card, .menu-category, .contact-item, .feature-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
